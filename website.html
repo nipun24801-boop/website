@@ -1,0 +1,221 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scenes | Smart Haven</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .scene-card {
+      transition: all 0.3s ease;
+    }
+    .scene-card:hover {
+      transform: translateY(-3px);
+    }
+    .nav-item.active {
+      color: #3B82F6;
+    }
+    .nav-item.active svg {
+      stroke: #3B82F6;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <!-- Main Content -->
+  <main class="flex-1 pb-20 px-4">
+    <!-- Header -->
+    <header class="py-6">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Scenes</h1>
+        <button class="text-primary font-medium">Create New</button>
+      </div>
+
+      <p class="text-gray-500 mb-6">Automation presets for your home</p>
+
+      <!-- Scenes Grid -->
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Scene 1 -->
+        <div class="scene-card bg-gradient-to-br from-blue-500 to-blue-400 rounded-xl p-4 shadow-md text-white">
+          <div class="flex justify-between items-start mb-6">
+            <h3 class="font-bold text-lg">Morning</h3>
+            <i data-feather="sun" class="text-yellow-200"></i>
+          </div>
+          <p class="text-sm text-blue-100 mb-3">Lights on, blinds open, coffee ready</p>
+          <button class="bg-white text-primary text-xs font-medium px-3 py-1 rounded-full">Activate</button>
+        </div>
+
+        <!-- Scene 2 -->
+        <div class="scene-card bg-gradient-to-br from-purple-500 to-purple-400 rounded-xl p-4 shadow-md text-white">
+          <div class="flex justify-between items-start mb-6">
+            <h3 class="font-bold text-lg">Movie Night</h3>
+            <i data-feather="film" class="text-purple-200"></i>
+          </div>
+          <p class="text-sm text-purple-100 mb-3">Lights dim, TV on, AC set</p>
+          <button class="bg-white text-purple-500 text-xs font-medium px-3 py-1 rounded-full">Activate</button>
+        </div>
+
+        <!-- Scene 3 -->
+        <div class="scene-card bg-gradient-to-br from-yellow-500 to-yellow-400 rounded-xl p-4 shadow-md text-white">
+          <div class="flex justify-between items-start mb-6">
+            <h3 class="font-bold text-lg">Reading</h3>
+            <i data-feather="book" class="text-yellow-200"></i>
+          </div>
+          <p class="text-sm text-yellow-100 mb-3">Lamp on, other lights off</p>
+          <button class="bg-white text-yellow-500 text-xs font-medium px-3 py-1 rounded-full">Activate</button>
+        </div>
+
+        <!-- Scene 4 -->
+        <div class="scene-card bg-gradient-to-br from-red-500 to-red-400 rounded-xl p-4 shadow-md text-white">
+          <div class="flex justify-between items-start mb-6">
+            <h3 class="font-bold text-lg">Party</h3>
+            <i data-feather="music" class="text-red-200"></i>
+          </div>
+          <p class="text-sm text-red-100 mb-3">Lights colorful, music loud</p>
+          <button class="bg-white text-red-500 text-xs font-medium px-3 py-1 rounded-full">Activate</button>
+        </div>
+
+        <!-- Add Scene Button -->
+        <div class="scene-card bg-white rounded-xl p-4 shadow-sm border-2 border-dashed border-gray-300 flex flex-col items-center justify-center">
+          <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center mb-2">
+            <i data-feather="plus" class="text-gray-400"></i>
+          </div>
+          <p class="text-sm text-gray-500 text-center">Create New Scene</p>
+        </div>
+      </div>
+
+      <!-- Favorites -->
+      <h2 class="text-xl font-semibold text-gray-800 mt-8 mb-4">Favorites</h2>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center">
+            <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center mr-3">
+              <i data-feather="sun" class="text-blue-500"></i>
+            </div>
+            <div>
+              <h3 class="font-medium text-gray-800">Morning Routine</h3>
+              <p class="text-xs text-gray-500">Weekdays at 7:00 AM</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <div class="w-10 h-10 bg-purple-50 rounded-full flex items-center justify-center mr-3">
+              <i data-feather="moon" class="text-purple-500"></i>
+            </div>
+            <div>
+              <h3 class="font-medium text-gray-800">Good Night</h3>
+              <p class="text-xs text-gray-500">Every day at 11:00 PM</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around py-3">
+    <a href="index.html" class="nav-item active flex flex-col items-center text-xs">
+      <i data-feather="home"></i>
+      <span class="mt-1">Home</span>
+    </a>
+    <a href="index.html" class="nav-item flex flex-col items-center text-xs text-gray-500">
+      <i data-feather="grid"></i>
+      <span class="mt-1">Devices</span>
+    </a>
+    <a href="index.html" class="nav-item flex flex-col items-center text-xs text-gray-500">
+      <i data-feather="sliders"></i>
+      <span class="mt-1">Scenes</span>
+    </a>
+    <a href="index.html" class="nav-item flex flex-col items-center text-xs text-gray-500">
+      <i data-feather="bell"></i>
+      <span class="mt-1">Alerts</span>
+    </a>
+    <a href="index.html" class="nav-item flex flex-col items-center text-xs text-gray-500">
+      <i data-feather="settings"></i>
+      <span class="mt-1">Settings</span>
+    </a>
+  </nav>
+
+  <script>
+    feather.replace();
+
+    // Toggle switch styling
+    const style = document.createElement('style');
+    style.textContent = `
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 42px;
+        height: 20px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: .4s;
+      }
+      input:checked + .slider {
+        background-color: #3B82F6;
+      }
+      input:checked + .slider:before {
+        transform: translateX(22px);
+      }
+      .slider.round {
+        border-radius: 34px;
+      }
+      .slider.round:before {
+        border-radius: 50%;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Toggle active state for navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(i => {
+          i.classList.remove('active');
+          i.classList.add('text-gray-500');
+        });
+        this.classList.add('active');
+        this.classList.remove('text-gray-500');
+      });
+    });
+  </script>
+</body>
+</html>
+```
